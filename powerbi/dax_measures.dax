@@ -1,0 +1,33 @@
+// DAX measures used in the Power BI report (table: Sales, date table: 'Date')
+
+Total Sales = SUM ( Sales[Sales] )
+
+Total Profit = SUM ( Sales[Profit] )
+
+Profit Margin = DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Avg Order Quantity = AVERAGE ( Sales[Quantity] )
+
+Order Count = DISTINCTCOUNT ( Sales[Order ID] )
+
+Avg Profit per Order = DIVIDE ( [Total Profit], [Order Count], 0 )
+
+Loss Making Orders = CALCULATE ( [Order Count], Sales[Profit] < 0 )
+
+Loss Making % = DIVIDE ( [Loss Making Orders], [Order Count], 0 )
+
+Sales PY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Sales YoY % = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY], BLANK () )
+
+Sales Rolling 3M =
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )
+)
+
+Top 5 Customer Sales =
+CALCULATE (
+    [Total Sales],
+    TOPN ( 5, ALL ( Sales[Customer Name] ), [Total Sales], DESC )
+)

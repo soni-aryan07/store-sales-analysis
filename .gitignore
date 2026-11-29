@@ -1,0 +1,16 @@
+# Files created by the scripts (run 01_clean_data.py and 02_analysis.py to rebuild them)
+sales_store_clean.csv
+customer_correlation.csv
+customer_clusters.csv
+
+# Python
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
